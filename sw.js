@@ -1,4 +1,4 @@
-const CACHE = 'shadow-reflection-v6-senses-theme';
+const CACHE = 'shadow-reflection-v7-senses-theme';
 const ASSETS = [
   '/shadow-work/',
   '/shadow-work/index.html',
