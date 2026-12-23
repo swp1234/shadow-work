@@ -1,4 +1,4 @@
-const CACHE = 'shadow-reflection-v5-viral1';
+const CACHE = 'shadow-reflection-v6-senses-theme';
 const ASSETS = [
   '/shadow-work/',
   '/shadow-work/index.html',
@@ -31,7 +31,7 @@ self.addEventListener('activate', event => {
 });
 
 self.addEventListener('fetch', event => {
-  if (!event.request.url.startsWith(self.location.origin)) return;
+  if (event.request.method !== 'GET' || !event.request.url.startsWith(self.location.origin)) return;
   event.respondWith(caches.match(event.request).then(cached => {
     const fetched = fetch(event.request).then(response => {
       if (response && response.status === 200) caches.open(CACHE).then(cache => cache.put(event.request, response.clone()));
