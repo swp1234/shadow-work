@@ -1,4 +1,4 @@
-const CACHE = 'shadow-reflection-v4-viral1';
+const CACHE = 'shadow-reflection-v5-viral1';
 const ASSETS = [
   '/shadow-work/',
   '/shadow-work/index.html',
