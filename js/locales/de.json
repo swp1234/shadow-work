@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Reflexion von Schatten-Reaktionsmustern - 8 private Situationen | DopaBrain",
+    "title": "Schatten-Test - 8 Situationen aus dem Alltag | DopaBrain",
     "description": "Erkenne, welche Reaktionsrichtung du in acht privaten Situationen am häufigsten gewählt hast. Kein validierter Test oder Diagnose."
   },
   "a11y": {
@@ -11,7 +11,7 @@
   },
   "intro": {
     "badge": "Private Reflexion",
-    "title": "Reflexion von Schatten-Reaktionsmustern",
+    "title": "Schatten-Test",
     "subtitle": "Welche Reaktionsrichtung kam heute am häufigsten vor?",
     "description": "Wähle in acht Alltagssituationen die Antwort, die deiner wahrscheinlichen Reaktion am nächsten kommt.",
     "info_questions": "8 Situationen",

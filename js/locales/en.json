@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Shadow Pattern Reflection - 8 Private Scenarios | DopaBrain",
+    "title": "Shadow Self Test - 8 Everyday Situations | DopaBrain",
     "description": "Notice which response direction you chose most often across eight private scenarios. Not a validated assessment or diagnosis."
   },
   "a11y": {
@@ -11,7 +11,7 @@
   },
   "intro": {
     "badge": "Private reflection",
-    "title": "Shadow pattern reflection",
+    "title": "Shadow Self Test",
     "subtitle": "Which response direction appeared most often today?",
     "description": "Choose the answer closest to your likely reaction in eight everyday situations.",
     "info_questions": "8 scenarios",

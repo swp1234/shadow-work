@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Gölge tepki örüntüsü yansıtması - 8 özel durum | DopaBrain",
+    "title": "Gölge Benlik Testi - Günlük hayattan 8 durum | DopaBrain",
     "description": "Sekiz özel durumda en sık seçtiğiniz tepki yönünü görün. Doğrulanmış değerlendirme veya tanı değildir."
   },
   "a11y": {
@@ -11,7 +11,7 @@
   },
   "intro": {
     "badge": "Özel yansıtma",
-    "title": "Gölge tepki örüntüsü yansıtması",
+    "title": "Gölge Benlik Testi",
     "subtitle": "Bugün hangi tepki yönü daha sık göründü?",
     "description": "Sekiz günlük durumda olası tepkinize en yakın yanıtı seçin.",
     "info_questions": "8 durum",

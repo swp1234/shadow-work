@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Réflexion sur les schémas d’ombre - 8 situations privées | DopaBrain",
+    "title": "Test de la part d’ombre - 8 situations du quotidien | DopaBrain",
     "description": "Voyez quelle direction de réponse vous avez choisie le plus souvent dans huit situations privées. Ni évaluation validée ni diagnostic."
   },
   "a11y": {
@@ -11,7 +11,7 @@
   },
   "intro": {
     "badge": "Réflexion privée",
-    "title": "Réflexion sur les schémas d’ombre",
+    "title": "Test de la part d’ombre",
     "subtitle": "Quelle direction de réponse est apparue le plus souvent aujourd’hui ?",
     "description": "Choisissez la réponse la plus proche de votre réaction probable dans huit situations quotidiennes.",
     "info_questions": "8 situations",

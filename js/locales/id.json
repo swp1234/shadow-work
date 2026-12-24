@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Refleksi pola bayangan - 8 situasi privat | DopaBrain",
+    "title": "Tes Shadow Self - 8 Situasi Sehari-hari | DopaBrain",
     "description": "Lihat arah respons yang paling sering Anda pilih dalam delapan situasi privat. Bukan asesmen tervalidasi atau diagnosis."
   },
   "a11y": {
@@ -11,7 +11,7 @@
   },
   "intro": {
     "badge": "Refleksi privat",
-    "title": "Refleksi pola bayangan",
+    "title": "Tes Shadow Self",
     "subtitle": "Arah respons mana yang paling sering muncul hari ini?",
     "description": "Pilih jawaban yang paling dekat dengan reaksi Anda dalam delapan situasi sehari-hari.",
     "info_questions": "8 situasi",

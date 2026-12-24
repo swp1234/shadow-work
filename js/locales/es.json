@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Reflexión sobre patrones de sombra - 8 situaciones privadas | DopaBrain",
+    "title": "Test de la sombra - 8 situaciones cotidianas | DopaBrain",
     "description": "Observa qué dirección de respuesta elegiste más en ocho situaciones privadas. No es una evaluación validada ni un diagnóstico."
   },
   "a11y": {
@@ -11,7 +11,7 @@
   },
   "intro": {
     "badge": "Reflexión privada",
-    "title": "Reflexión sobre patrones de sombra",
+    "title": "Test de la sombra",
     "subtitle": "¿Qué dirección de respuesta apareció más hoy?",
     "description": "Elige la respuesta más cercana a tu reacción probable en ocho situaciones cotidianas.",
     "info_questions": "8 situaciones",
