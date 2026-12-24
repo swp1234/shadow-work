@@ -1,4 +1,4 @@
-const CACHE = 'shadow-reflection-v8-answer-reading';
+const CACHE = 'shadow-reflection-v9-answer-reading';
 const ASSETS = [
   '/shadow-work/',
   '/shadow-work/index.html',
