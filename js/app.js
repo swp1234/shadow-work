@@ -229,10 +229,6 @@
       window.setTimeout(function(){toast.classList.remove('show')},1800);
     }
     function copied(){announce(t('result.copied','Link copied'));track('shadow_reflection_share',Object.assign(context('direct'),{method:'copy'}))}
-    function fallbackCopy(value){
-      var input=document.createElement('textarea');input.value=value;input.setAttribute('readonly','');document.body.appendChild(input);input.select();
-      var ok=false;try{ok=document.execCommand('copy')}catch(error){ok=false}input.remove();if(ok)copied();
-    }
     function downloadStoryCard(){
       if(!currentResult)return;
       var view=currentResult.view,lang=window.i18n.currentLang||'en';
@@ -271,7 +267,7 @@
         y+=row.block.gap;
       });
       ctx.fillStyle='#94a3b8';ctx.font='bold 30px sans-serif';ctx.fillText('dopabrain.com/shadow-work/',540,1790);
-      try{var a=document.createElement('a');a.download='shadow-reflection.png';a.href=canvas.toDataURL('image/png');a.click();}catch(_){}
+      try{SaveShare.download(SaveShare.png(canvas),'shadow-reflection.png')}catch(_){}
       track('save_image',Object.assign(context('direct'),{save_surface:'result_story_1080x1920'}));
     }
 
@@ -280,8 +276,7 @@
     if(downloadCardBtn)downloadCardBtn.addEventListener('click',downloadStoryCard);
     shareBtn.addEventListener('click',function(){
       var value=neutralUrl();
-      if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(value).then(copied).catch(function(){fallbackCopy(value)});
-      else fallbackCopy(value);
+      SaveShare.copy(value).then(function(ok){if(ok)copied()});
     });
     relatedCta.addEventListener('click',function(){
       track('shadow_reflection_related_click',Object.assign(context('direct'),{target_slug:'emotion-iceberg'}));

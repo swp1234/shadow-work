@@ -1,4 +1,4 @@
-const CACHE = 'shadow-reflection-v11-wording';
+const CACHE = 'shadow-reflection-v12-save-share';
 const ASSETS = [
   '/shadow-work/',
   '/shadow-work/index.html',
