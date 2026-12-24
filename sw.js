@@ -1,8 +1,9 @@
-const CACHE = 'shadow-reflection-v7-senses-theme';
+const CACHE = 'shadow-reflection-v8-answer-reading';
 const ASSETS = [
   '/shadow-work/',
   '/shadow-work/index.html',
   '/shadow-work/css/style.css',
+  '/shadow-work/js/reading.js',
   '/shadow-work/js/app.js',
   '/shadow-work/js/i18n.js',
   '/shadow-work/icon-192.svg',
@@ -36,7 +37,7 @@ self.addEventListener('fetch', event => {
     const fetched = fetch(event.request).then(response => {
       if (response && response.status === 200) caches.open(CACHE).then(cache => cache.put(event.request, response.clone()));
       return response;
-    }).catch(() => cached);
+    }).catch(() => cached || caches.match(event.request, { ignoreSearch: true }));
     return cached || fetched;
   }));
 });

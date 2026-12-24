@@ -9,7 +9,7 @@
   };
   I18n.prototype.load=function(lang){
     var self=this;if(self.translations[lang])return Promise.resolve(true);
-    return fetch('js/locales/'+lang+'.json').then(function(response){if(!response.ok)throw new Error('locale '+lang);return response.json()}).then(function(data){self.translations[lang]=data;return true}).catch(function(error){if(lang!=='en')return self.load('en').then(function(){self.currentLang='en';return false});throw error});
+    return fetch('js/locales/'+lang+'.json',{cache:'no-cache'}).then(function(response){if(!response.ok)throw new Error('locale '+lang);return response.json()}).then(function(data){self.translations[lang]=data;return true}).catch(function(error){if(lang!=='en')return self.load('en').then(function(){self.currentLang='en';return false});throw error});
   };
   I18n.prototype.t=function(key){
     var value=this.translations[this.currentLang]||this.translations.en;var parts=key.split('.');

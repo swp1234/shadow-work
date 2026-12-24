@@ -36,9 +36,6 @@
     var params=new URLSearchParams(window.location.search||'');
     return {surface:normalizeSurface(params.get('surface')||'direct'),auto:params.get('start')==='1'};
   }
-  function replace(text,values){
-    return Object.keys(values).reduce(function(output,key){return output.replace('{'+key+'}',values[key])},text);
-  }
 
   async function init(){
     var startScreen=document.getElementById('start-screen');
@@ -150,7 +147,7 @@
       });
     }
     function start(origin){
-      current=0;answers=[];currentResult=null;busy=false;
+      current=0;clearResult();busy=false;
       show(questionScreen);renderQuestion();
       track('shadow_reflection_start',Object.assign(context(launch.surface),{start_origin:origin}));
     }
@@ -164,16 +161,62 @@
     function calculate(){
       var counts=[0,0,0,0,0,0];
       answers.forEach(function(index){if(index>=0&&index<PATTERNS.length)counts[index]+=1});
-      var winner=0;
-      counts.forEach(function(count,index){if(count>counts[winner])winner=index});
-      return {index:winner,count:counts[winner]};
+      return {counts:counts,answers:answers.slice(),view:window.ShadowReading.read(answers,counts)};
+    }
+    function name(index){return t('pattern.'+PATTERNS[index].key,PATTERNS[index].key)}
+    function copy(key){return t(key,' ').trim()}
+    function titleText(){
+      var picked=currentResult.view.title;
+      return picked.length?picked.map(name).join(' + '):copy('depth.ui.spread');
+    }
+    function emojiText(){
+      var picked=currentResult.view.title;
+      return picked.length?picked.map(function(index){return PATTERNS[index].emoji}).join(' '):'🌗';
+    }
+    function tallyText(){return currentResult.view.order.map(function(index){return name(index).replace(/ /g,'\u00a0')+'\u00a0'+currentResult.counts[index]}).join('\u00a0· ')}
+    function fill(id,nodes){
+      var box=document.getElementById(id);box.textContent='';
+      nodes.forEach(function(node){if(node)box.appendChild(node)});
+      return box;
+    }
+    function line(tag,className,text){
+      if(!text)return null;
+      var node=document.createElement(tag);node.className=className;node.textContent=text;return node;
+    }
+    function answerItem(question){
+      var letter=window.ShadowReading.letters[currentResult.answers[question]];
+      var item=document.createElement('div');item.className='reading-item';
+      [line('p','reading-situation',copy('depth.situation.'+question)),line('p','reading-choice',copy('question.'+question+letter)),line('p','reading-note',copy('depth.reading.'+question+letter))]
+        .forEach(function(node){if(node)item.appendChild(node)});
+      return item;
+    }
+    function clearResult(){
+      currentResult=null;answers=[];
+      ['result-emoji','result-title','result-count','result-core','reading-evidence','reading-odd','reading-groups','reading-scene','reading-unused','reading-rest','result-prompt'].forEach(function(id){document.getElementById(id).textContent=''});
+      document.getElementById('reading-rest-box').open=false;
     }
     function renderResult(){
       if(!currentResult)return;
-      var pattern=PATTERNS[currentResult.index];
-      document.getElementById('result-emoji').textContent=pattern.emoji;
-      document.getElementById('result-title').textContent=t('pattern.'+pattern.key,pattern.key);
-      document.getElementById('result-count').textContent=replace(t('result.count','{count} of 8 answers'),{count:String(currentResult.count)});
+      var view=currentResult.view;
+      document.getElementById('result-emoji').textContent=emojiText();
+      document.getElementById('result-title').textContent=titleText();
+      document.getElementById('result-title').classList.toggle('is-long',view.title.length!==1);
+      document.getElementById('result-count').textContent=tallyText();
+      fill('result-core',view.core.map(function(key){return line('p','core-line',copy(key))}).concat(view.note?line('p','core-note',copy(view.note)):null));
+      fill('reading-evidence',view.evidence.map(answerItem));
+      document.getElementById('reading-odd-box').hidden=view.mode==='spread';
+      fill('reading-odd',view.odd>-1?[answerItem(view.odd)]:view.oddKey?[line('p','reading-note',copy(view.oddKey))]:[]);
+      fill('reading-groups',view.groups.map(function(group){
+        var row=document.createElement('div');row.className='scene-row';
+        row.appendChild(line('dt','',copy(group.key))||document.createElement('dt'));
+        row.appendChild(line('dd','',group.patterns.map(name).join(', ')));
+        return row;
+      }));
+      document.getElementById('reading-scene').textContent=copy(view.scene);
+      document.getElementById('reading-unused').textContent=copy(view.unused);
+      document.getElementById('reading-rest-box').hidden=!view.rest.length;
+      fill('reading-rest',view.rest.map(answerItem));
+      fill('result-prompt',[line('p','',copy(view.moment)),line('p','',copy(view.attempt))]);
       updateRelated();
     }
     function neutralUrl(){
@@ -192,36 +235,48 @@
     }
     function downloadStoryCard(){
       if(!currentResult)return;
-      var item=PATTERNS[currentResult.index];
-      var label=t('pattern.'+item.key,item.key);
-      var countLine=replace(t('result.count','{count} of 8 answers'),{count:String(currentResult.count)});
-      var summaryText=t('result.summary','This names only the answer column you chose most often in these eight scenarios.');
+      var view=currentResult.view,lang=window.i18n.currentLang||'en';
       var canvas=document.createElement('canvas');
       canvas.width=1080;canvas.height=1920;
       var ctx=canvas.getContext('2d');
       var grad=ctx.createLinearGradient(0,0,1080,1920);
       grad.addColorStop(0,'#0c0b16');grad.addColorStop(0.55,'#211c35');grad.addColorStop(1,'#171426');
       ctx.fillStyle=grad;ctx.fillRect(0,0,1080,1920);
-      ctx.fillStyle='rgba(167,139,250,0.16)';ctx.beginPath();ctx.arc(540,560,320,0,Math.PI*2);ctx.fill();
-      ctx.fillStyle='#a78bfa';ctx.font='bold 34px sans-serif';ctx.textAlign='center';
-      ctx.fillText('DOPABRAIN · SHADOW REFLECTION',540,210);
-      ctx.font='180px sans-serif';ctx.fillText(item.emoji,540,610);
-      ctx.fillStyle='#ffffff';ctx.font='bold 64px sans-serif';ctx.fillText(label,540,790);
-      ctx.fillStyle='#a78bfa';ctx.font='bold 36px sans-serif';ctx.fillText(countLine,540,870);
-      ctx.fillStyle='#cbd5e1';ctx.font='32px sans-serif';
-      var words=summaryText.split(' '),line='',y=980;
-      for(var i=0;i<words.length;i++){
-        var test=line?(line+' '+words[i]):words[i];
-        if(ctx.measureText(test).width>860&&line){ctx.fillText(line,540,y);line=words[i];y+=48;if(y>1520)break;}else{line=test;}
-      }
-      if(line&&y<=1560)ctx.fillText(line,540,y);
-      ctx.fillStyle='#94a3b8';ctx.font='bold 30px sans-serif';ctx.fillText('dopabrain.com/shadow-work/',540,1760);
+      ctx.fillStyle='rgba(167,139,250,0.16)';ctx.beginPath();ctx.arc(540,470,240,0,Math.PI*2);ctx.fill();
+      ctx.textAlign='center';
+      ctx.fillStyle='#a78bfa';ctx.font='bold 34px sans-serif';ctx.fillText('DOPABRAIN · SHADOW REFLECTION',540,170);
+      ctx.fillStyle='#ffffff';ctx.font=(view.title.length>1?'120px':'160px')+' sans-serif';ctx.fillText(emojiText(),540,525);
+      var blocks=[
+        {text:titleText(),font:'bold ',size:64,color:'#ffffff',gap:26},
+        {text:tallyText(),lang:'en',font:'bold ',size:34,color:'#a78bfa',gap:56}
+      ].concat(view.core.map(function(key){return {text:copy(key),font:'',size:42,color:'#f7f3ff',gap:34}}),[
+        {text:copy(view.moment),font:'',size:34,color:'#cbd5e1',gap:0,top:30}
+      ]);
+      // Shrinks the whole text together until it fits between the picture and the address.
+      var laid,scale=1,height;
+      do{
+        height=0;
+        laid=blocks.map(function(block){
+          var size=Math.round(block.size*scale);ctx.font=block.font+size+'px sans-serif';
+          var lines=window.ShadowReading.wrap(block.text,block.lang||lang,function(part){return ctx.measureText(part).width<=880});
+          var step=Math.round(size*1.45);height+=(block.top||0)+lines.length*step+block.gap;
+          return {lines:lines,size:size,step:step,block:block};
+        });
+        scale-=0.05;
+      }while(height>880&&scale>0.5);
+      var y=790;
+      laid.forEach(function(row){
+        ctx.fillStyle=row.block.color;ctx.font=row.block.font+row.size+'px sans-serif';y+=row.block.top||0;
+        row.lines.forEach(function(text){y+=row.step;ctx.fillText(text,540,y)});
+        y+=row.block.gap;
+      });
+      ctx.fillStyle='#94a3b8';ctx.font='bold 30px sans-serif';ctx.fillText('dopabrain.com/shadow-work/',540,1790);
       try{var a=document.createElement('a');a.download='shadow-reflection.png';a.href=canvas.toDataURL('image/png');a.click();}catch(_){}
       track('save_image',Object.assign(context('direct'),{save_surface:'result_story_1080x1920'}));
     }
 
     startBtn.addEventListener('click',function(){start('intro_button')});
-    restartBtn.addEventListener('click',function(){track('shadow_reflection_restart',context('direct'));show(startScreen)});
+    restartBtn.addEventListener('click',function(){track('shadow_reflection_restart',context('direct'));clearResult();show(startScreen)});
     if(downloadCardBtn)downloadCardBtn.addEventListener('click',downloadStoryCard);
     shareBtn.addEventListener('click',function(){
       var value=neutralUrl();

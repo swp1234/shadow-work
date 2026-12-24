@@ -23,7 +23,7 @@
   <meta name="twitter:description" content="Eight private scenarios for noticing a current response pattern.">
   <meta name="twitter:image" content="https://dopabrain.com/portal/img/og/shadow-work.png">
   <link rel="icon" href="icon-192.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=8">
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -141,13 +141,37 @@
     <section id="result-screen" class="screen">
       <div class="card result-card">
         <div id="result-emoji" class="result-emoji" aria-hidden="true"></div>
-        <p class="result-label" data-i18n="result.label">Your most frequent answer direction</p>
+        <p class="result-label" data-i18n="result.label">Your eight answers today</p>
         <h2 id="result-title" class="result-title"></h2>
         <p id="result-count" class="result-count"></p>
-        <p class="result-summary" data-i18n="result.summary">This names only the answer column you chose most often in these eight scenarios. It does not measure a hidden trait.</p>
-        <section class="practice-card">
-          <h3 data-i18n="result.practice_heading">One observation to try</h3>
-          <p data-i18n="result.practice">Recall one recent moment like these. Separate what happened from your interpretation, name what you needed, and write one different response you could try.</p>
+        <div id="result-core" class="result-core" data-answer-reading></div>
+        <p class="result-summary" data-i18n="result.summary">This counts your eight answers in six directions. It does not measure a hidden trait.</p>
+        <section class="reading" data-answer-reading>
+          <div class="reading-block">
+            <h3 data-i18n="depth.ui.evidence">Answers behind this result</h3>
+            <div id="reading-evidence"></div>
+          </div>
+          <div class="reading-block" id="reading-odd-box">
+            <h3 data-i18n="depth.ui.odd">The answer that went another way</h3>
+            <div id="reading-odd"></div>
+          </div>
+          <div class="reading-block">
+            <h3 data-i18n="depth.ui.scene">By situation</h3>
+            <dl id="reading-groups" class="scene-list"></dl>
+            <p id="reading-scene" class="reading-note"></p>
+          </div>
+          <div class="reading-block">
+            <h3 data-i18n="depth.ui.unused">A reaction you didn't choose</h3>
+            <p id="reading-unused" class="reading-note"></p>
+          </div>
+          <details class="reading-rest" id="reading-rest-box">
+            <summary data-i18n="depth.ui.rest">Read your other answers</summary>
+            <div id="reading-rest"></div>
+          </details>
+        </section>
+        <section class="practice-card" data-answer-reading>
+          <h3 data-i18n="result.practice_heading">Write a little more</h3>
+          <div id="result-prompt" class="practice-prompt"></div>
         </section>
         <aside class="evidence-boundary" data-i18n="result.boundary">Treat this as a prompt, not a label. Context, relationships, mood, and timing can change your choices. No answer, count, or result name is sent to analytics or added to the share link.</aside>
         <div class="next-step">
@@ -201,6 +225,7 @@
       <div class="about-content faq-content" style="padding:0 18px 20px;box-sizing:border-box;">
         <h3 class="about-heading" data-i18n="about.heading" style="font-size:15px;color:#fff;margin:12px 0 8px;font-weight:700;border-left:3px solid #8b5cf6;padding-left:8px;">A Jungian reflection lens, not a measurement tool</h3>
         <p data-i18n="about.copy" style="font-size:13px;line-height:1.7;color:#cbd5e1;margin:0 0 12px;">Analytical psychology uses “shadow” for parts of experience not integrated into conscious identity. That framework does not make these six answer directions validated archetypes. The result is a transparent count of your own choices.</p>
+        <p data-i18n="about.formula" style="font-size:13px;line-height:1.7;color:#cbd5e1;margin:0 0 12px;">How it's counted: each answer adds one point to its direction. The most chosen direction is read together with the second one, and if two are level, neither is put first. If no direction reaches three answers, you see your answers by situation instead of a type name.</p>
         <p class="about-note" data-i18n="about.boundary" style="font-size:12px;font-style:italic;color:#94a3b8;border-left:3px solid #8b5cf6;padding-left:10px;margin:12px 0 16px;line-height:1.6;">Self-Awareness Boundary: This custom activity is an educational self-reflection prompt. It is not a clinical psychological evaluation, diagnosis, or therapy substitute.</p>
 
         <h3 class="about-heading" data-i18n="about.patternsHeading" style="font-size:15px;color:#fff;margin:18px 0 10px;font-weight:700;border-left:3px solid #8b5cf6;padding-left:8px;">Six Behavioral Response Directions</h3>
@@ -241,8 +266,9 @@
   <footer><a href="/portal/" data-i18n="footer.home">DopaBrain content library</a></footer>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/i18n.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/i18n.js?v=8"></script>
+  <script src="js/reading.js?v=8"></script>
+  <script src="js/app.js?v=8"></script>
   <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){})}</script>
     
 <div style="max-width:760px;margin:20px auto;padding:0 16px;box-sizing:border-box;position:relative;z-index:2;"></div>
