@@ -1,4 +1,4 @@
-const CACHE = 'shadow-reflection-v16-tap';
+const CACHE = 'shadow-reflection-v17-offline';
 const ASSETS = [
   '/shadow-work/',
   '/shadow-work/index.html',
@@ -35,7 +35,10 @@ self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET' || !event.request.url.startsWith(self.location.origin)) return;
   event.respondWith(caches.match(event.request).then(cached => {
     const fetched = fetch(event.request).then(response => {
-      if (response && response.status === 200) caches.open(CACHE).then(cache => cache.put(event.request, response.clone()));
+      if (response && response.status === 200) {
+        const copy = response.clone();
+        caches.open(CACHE).then(cache => cache.put(event.request, copy));
+      }
       return response;
     }).catch(() => cached || caches.match(event.request, { ignoreSearch: true }));
     return cached || fetched;
