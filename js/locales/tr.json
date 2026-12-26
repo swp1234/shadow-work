@@ -86,10 +86,11 @@
     "next_label": "Sonraki özel adım",
     "next_title": "Tepkinin altındaki duyguya ad verin",
     "next_cta": "Gelecekteki Ben Simülatörünü Aç",
-    "share": "Nötr bağlantıyı kopyala",
+    "share": "Testi arkadaşlarına gönder",
     "restart": "Yeniden başla",
     "copied": "Bağlantı kopyalandı",
-    "downloadCard": "Kartı kaydet"
+    "downloadCard": "Kartı kaydet",
+    "shareText": "Hangi tepkilerini nadiren gösterirsin? Sekiz günlük durumla öğren."
   },
   "about": {
     "toggle": "Bu etkinliğin anlatabileceği ve anlatamayacağı şeyler",

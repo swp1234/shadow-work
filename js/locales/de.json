@@ -86,10 +86,11 @@
     "next_label": "Nächster privater Schritt",
     "next_title": "Benenne das Gefühl unter der Reaktion",
     "next_cta": "Zukunfts-Ich Simulator öffnen",
-    "share": "Neutralen Link kopieren",
+    "share": "Test an Freunde schicken",
     "restart": "Erneut reflektieren",
     "copied": "Link kopiert",
-    "downloadCard": "Ergebniskarte speichern"
+    "downloadCard": "Ergebniskarte speichern",
+    "shareText": "Welche Reaktionen zeigst du selten? Finde es in acht Situationen heraus."
   },
   "about": {
     "toggle": "Was diese Übung aussagt und was nicht",

@@ -276,6 +276,10 @@
     if(downloadCardBtn)downloadCardBtn.addEventListener('click',downloadStoryCard);
     shareBtn.addEventListener('click',function(){
       var value=neutralUrl();
+      if(navigator.share&&matchMedia('(pointer: coarse)').matches){
+        navigator.share({title:document.title,text:t('result.shareText',''),url:value}).then(function(){track('shadow_reflection_share',Object.assign(context('direct'),{method:'native'}))}).catch(function(){});
+        return;
+      }
       SaveShare.copy(value).then(function(ok){if(ok)copied()});
     });
     relatedCta.addEventListener('click',function(){

@@ -86,10 +86,11 @@
     "next_label": "Próximo passo privado",
     "next_title": "Nomeie o sentimento sob a reação",
     "next_cta": "Abrir simulador do eu futuro",
-    "share": "Copiar link neutro",
+    "share": "Enviar o teste a amigos",
     "restart": "Refletir novamente",
     "copied": "Link copiado",
-    "downloadCard": "Salvar cartão"
+    "downloadCard": "Salvar cartão",
+    "shareText": "Quais reações você raramente mostra? Descubra em oito situações."
   },
   "about": {
     "toggle": "O que esta atividade pode e não pode mostrar",

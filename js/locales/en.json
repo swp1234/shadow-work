@@ -86,10 +86,11 @@
     "next_label": "Next private step",
     "next_title": "Name the feeling under the reaction",
     "next_cta": "Open Future Self Simulator",
-    "share": "Copy neutral link",
+    "share": "Send the test to friends",
     "restart": "Reflect again",
     "copied": "Link copied",
-    "downloadCard": "Save story card"
+    "downloadCard": "Save story card",
+    "shareText": "Which reactions do you rarely show? Find out in eight everyday scenes."
   },
   "about": {
     "toggle": "What this activity can and cannot tell you",

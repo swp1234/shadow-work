@@ -86,10 +86,11 @@
     "next_label": "Étape privée suivante",
     "next_title": "Nommez l’émotion sous la réaction",
     "next_cta": "Ouvrir le simulateur de soi futur",
-    "share": "Copier le lien neutre",
+    "share": "Envoyer le test à des amis",
     "restart": "Réfléchir à nouveau",
     "copied": "Lien copié",
-    "downloadCard": "Enregistrer la carte"
+    "downloadCard": "Enregistrer la carte",
+    "shareText": "Quelles réactions montrez-vous rarement ? Huit situations pour le savoir."
   },
   "about": {
     "toggle": "Ce que cet exercice peut et ne peut pas révéler",

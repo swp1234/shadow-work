@@ -86,10 +86,11 @@
     "next_label": "Langkah privat berikutnya",
     "next_title": "Beri nama perasaan di balik reaksi",
     "next_cta": "Buka Simulator Diri Masa Depan",
-    "share": "Salin tautan netral",
+    "share": "Kirim tes ke teman",
     "restart": "Ulangi refleksi",
     "copied": "Tautan disalin",
-    "downloadCard": "Simpan kartu hasil"
+    "downloadCard": "Simpan kartu hasil",
+    "shareText": "Reaksi apa yang jarang kamu tunjukkan? Cari tahu lewat delapan situasi."
   },
   "about": {
     "toggle": "Yang dapat dan tidak dapat diungkapkan aktivitas ini",

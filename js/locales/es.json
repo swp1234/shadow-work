@@ -86,10 +86,11 @@
     "next_label": "Siguiente paso privado",
     "next_title": "Nombra la emoción bajo la reacción",
     "next_cta": "Abrir simulador del yo futuro",
-    "share": "Copiar enlace neutro",
+    "share": "Enviar el test a amigos",
     "restart": "Reflexionar de nuevo",
     "copied": "Enlace copiado",
-    "downloadCard": "Guardar tarjeta"
+    "downloadCard": "Guardar tarjeta",
+    "shareText": "¿Qué reacciones muestras pocas veces? Descúbrelo en ocho situaciones."
   },
   "about": {
     "toggle": "Lo que esta actividad puede y no puede decirte",

@@ -86,10 +86,11 @@
     "next_label": "下一步，仍然只属于你",
     "next_title": "给反应底下的情绪取个名字",
     "next_cta": "打开未来自我模拟",
-    "share": "复制测试链接（不含结果）",
+    "share": "把测试发给朋友",
     "restart": "再做一次",
     "copied": "链接已复制",
-    "downloadCard": "保存结果卡片"
+    "downloadCard": "保存结果卡片",
+    "shareText": "你有哪些很少表露的反应？用八个日常场景看一看。"
   },
   "about": {
     "toggle": "这个活动能告诉你什么，不能告诉你什么",
