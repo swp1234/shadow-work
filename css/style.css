@@ -114,3 +114,4 @@ footer a{display:inline-flex;min-height:44px;align-items:center;color:var(--mute
 a.curated-item[data-curated-key]{background:var(--surface-2);border-color:var(--line);color:var(--text)}
 a.curated-item[data-curated-key] .curated-item-title{color:var(--text)}
 a.curated-item[data-curated-key] .curated-item-desc,#main-content .curated-disclosure,main .curated-disclosure{color:var(--muted)}
+a.curated-item[data-curated-key]>span.curated-item-cta.curated-item-cta.curated-item-cta{color:var(--primary)}
