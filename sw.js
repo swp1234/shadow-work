@@ -1,4 +1,4 @@
-const CACHE = 'shadow-reflection-v13-send';
+const CACHE = 'shadow-reflection-v14-dark';
 const ASSETS = [
   '/shadow-work/',
   '/shadow-work/index.html',
